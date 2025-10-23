@@ -1,0 +1,11 @@
+<form method="post" action="{% url 'confirm_booking' %}">
+    {% csrf_token %}
+
+    <label for="arriving_location">Arriving Location:</label>
+    <input type="text" name="arriving_location" id="arriving_location" required>
+
+    <label for="destinations">Destination:</label>
+    <input type="text" name="destinations" id="destinations" required>
+
+    <button type="submit">Find Drivers</button>
+</form>

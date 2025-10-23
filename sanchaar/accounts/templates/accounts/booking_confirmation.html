@@ -1,0 +1,16 @@
+{% extends 'home.html' %}
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>Booking Request Sent!</h2>
+    <p class="lead">Your trip has been successfully assigned to a driver.</p>
+    
+    <div class="alert alert-info" role="alert" style="max-width: 400px; margin: 20px auto;">
+        <p>Driver: <strong>{{ booking.driver.first_name }} {{ booking.driver.last_name }}</strong></p>
+        <p>Status: <span class="badge bg-warning">{{ booking.status }}</span></p>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-success">Go to Dashboard / Home</a>
+        </div>
+</div>
+{% endblock %}

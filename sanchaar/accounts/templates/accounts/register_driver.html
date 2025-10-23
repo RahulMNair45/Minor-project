@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Driver Registration | Sanchaar</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f6faf8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #006e5f;
+      margin-bottom: 30px;
+    }
+
+    form label {
+      display: block;
+      font-weight: 600;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .section-title {
+      margin-top: 25px;
+      color: #00997a;
+      font-weight: 700;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 5px;
+    }
+
+    button {
+      width: 100%;
+      background: #00997a;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #007a63;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      font-weight: 600;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Driver Registration</h2>
+
+    {% if message %}
+      <p class="success">{{ message }}</p>
+    {% endif %}
+
+    <form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <label for="base_location">Base Location:</label>
+  <input type="text" id="base_location" name="base_location" required>
+  <p id="coordinates-display" style="color:green;"></p>
+
+  <label for="preferred_locations">Preferred Locations (comma-separated):</label>
+  <textarea id="preferred_locations" name="preferred_locations" rows="3" required></textarea>
+  <p id="preferred-coordinates-display" style="color:green;"></p>
+
+  <!-- Hidden fields for coordinates -->
+  <input type="hidden" id="base_latitude" name="base_latitude">
+  <input type="hidden" id="base_longitude" name="base_longitude">
+  <input type="hidden" id="preferred_latitudes" name="preferred_latitudes">
+  <input type="hidden" id="preferred_longitudes" name="preferred_longitudes">
+
+  <button type="submit">Register as Driver</button>
+</form>
+
+  </div>
+  
+
+
+<script>
+function fetchCoordinates(locationName) {
+  return fetch(`/accounts/get-coordinates/?location=${encodeURIComponent(locationName)}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.lat && data.lon) {
+        return { lat: data.lat, lon: data.lon };
+      } else {
+        throw new Error(data.error || "No coordinates found");
+      }
+    });
+}
+
+// --- Base Location ---
+document.getElementById('base_location').addEventListener('blur', function () {
+  const locationName = this.value.trim();
+  const display = document.getElementById('coordinates-display');
+  if (!locationName) return;
+
+  display.innerText = "🔍 Looking up coordinates...";
+
+  fetchCoordinates(locationName)
+    .then(coords => {
+      document.getElementById('base_latitude').value = coords.lat;
+      document.getElementById('base_longitude').value = coords.lon;
+      display.innerText = `📍 Latitude: ${coords.lat}, Longitude: ${coords.lon}`;
+    })
+    .catch(err => {
+      display.innerText = `❌ ${err.message}`;
+    });
+});
+
+// --- Preferred Locations ---
+document.getElementById('preferred_locations').addEventListener('blur', function () {
+  const locationsInput = this.value.trim();
+  const display = document.getElementById('preferred-coordinates-display');
+  if (!locationsInput) return;
+
+  const locations = locationsInput.split(",").map(loc => loc.trim()).filter(Boolean);
+  display.innerText = "🔍 Looking up coordinates for each location...";
+
+  Promise.all(locations.map(fetchCoordinates))
+    .then(results => {
+      let latList = [];
+      let lonList = [];
+      const formatted = results.map((coords, i) => {
+        latList.push(coords.lat);
+        lonList.push(coords.lon);
+        return `${locations[i]}: 📍 (${coords.lat}, ${coords.lon})`;
+      });
+
+      document.getElementById('preferred_latitudes').value = latList.join(",");
+      document.getElementById('preferred_longitudes').value = lonList.join(",");
+
+      display.innerHTML = formatted.join("<br>");
+    })
+    .catch(err => {
+      display.innerText = `❌ ${err.message}`;
+    });
+});
+</script>
+
+</body>
+</html> 

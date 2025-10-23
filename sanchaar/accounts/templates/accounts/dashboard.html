@@ -1,0 +1,38 @@
+{% extends 'home.html' %}
+{% block content %}
+<div class="container">
+  <h2>Welcome, {{ driver.first_name }}!</h2>
+  <h4>Your Assigned Bookings</h4>
+
+  {% if bookings %}
+    <table border="1" style="width:100%; text-align:center;">
+      <tr>
+        <th>User</th>
+        <th>Arriving Location</th>
+        <th>Destinations</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.user.username }}</td>
+        <td>{{ booking.arriving_location }}</td>
+        <td>{{ booking.destinations }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+          {% if booking.status == 'pending' %}
+            <form method="post" action="{% url 'update_booking_status' booking.id %}">
+              {% csrf_token %}
+              <button name="action" value="confirm">Confirm</button>
+              <button name="action" value="reject">Reject</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No bookings assigned yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

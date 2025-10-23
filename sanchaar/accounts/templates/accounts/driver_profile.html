@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Driver Profile | Sanchaar</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f4f7f6;
+      margin: 0;
+      padding: 0;
+    }
+    .profile-container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    h2, h3 {
+      color: #007a63;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 5px;
+    }
+    p {
+      font-size: 15px;
+      color: #333;
+      margin: 6px 0;
+    }
+    strong {
+      color: #005f4f;
+    }
+    a {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: #00997a;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #007b63;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="profile-container">
+    <h2>🚖 Driver Profile</h2>
+
+    <p><strong>Name:</strong> {{ driver.first_name }} {{ driver.last_name }}</p>
+    <p><strong>Email:</strong> {{ driver.email }}</p>
+    <p><strong>Contact:</strong> {{ driver.contact }}</p>
+    <p><strong>Gender:</strong> {{ driver.gender }}</p>
+    <p><strong>Nationality:</strong> {{ driver.nationality }}</p>
+
+    <h3>🚗 Vehicle Information</h3>
+    <p><strong>Vehicle Type:</strong> {{ driver.vehicle_type }}</p>
+    <p><strong>Vehicle Number:</strong> {{ driver.vehicle_number }}</p>
+    <p><strong>License Number:</strong> {{ driver.license_number }}</p>
+
+    <h3>📍 Location Details</h3>
+    <p><strong>Base Location:</strong> {{ driver.base_location }}</p>
+    <p><strong>Pincode:</strong> {{ driver.pincode }}</p>
+
+    {% if driver.latitude and driver.longitude %}
+      <p><strong>Coordinates:</strong> {{ driver.latitude }}, {{ driver.longitude }}</p>
+    {% endif %}
+
+    <h3>🧭 Preferences</h3>
+    <p><strong>Preferred Locations:</strong> {{ driver.preferred_locations }}</p>
+    <p><strong>Availability:</strong>
+      {% if driver.availability_status %}
+        ✅ Available
+      {% else %}
+        ❌ Not Available
+      {% endif %}
+    </p>
+    <p><strong>Verification:</strong>
+      {% if driver.is_verified %}
+        ✅ Verified
+      {% else %}
+        ❌ Pending Verification
+      {% endif %}
+    </p>
+
+    <a href="{% url 'update_driver_profile' %}">✏️ Update Profile</a>
+  </div>
+</body>
+</html>

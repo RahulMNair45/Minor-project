@@ -1,0 +1,17 @@
+<h2>🚖 Driver Bookings</h2>
+
+{% if bookings %}
+  <ul>
+    {% for booking in bookings %}
+      <li>
+        <strong>Tourist:</strong> {{ booking.user.username }} <br>
+        <strong>From:</strong> {{ booking.pickup_location }} <br>
+        <strong>To:</strong> {{ booking.destination }} <br>
+        <strong>Status:</strong> {{ booking.status }} <br>
+        <hr>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No bookings found for you.</p>
+{% endif %}

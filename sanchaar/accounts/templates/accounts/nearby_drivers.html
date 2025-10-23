@@ -1,0 +1,23 @@
+<h2>Nearby drivers (within {{ radius_km }} km)</h2>
+
+{% if nearby_drivers %}
+  {% for item in nearby_drivers %}
+    {% with d=item.driver %}
+      <div style="border:1px solid #ddd; padding:12px; margin:10px 0; border-radius:8px;">
+        <strong>{{ d.first_name }} {{ d.last_name }}</strong>
+        <p>Vehicle: {{ d.vehicle_type }} — {{ d.vehicle_number }}</p>
+        <p>Contact: {{ d.contact }}</p>
+        <p>Base: {{ d.base_location }} ({{ d.latitude }}, {{ d.longitude }})</p>
+        <p>Distance: {{ item.distance_km }} km {% if item.pref_match %} • Preferred route ✅ {% endif %}</p>
+        <form method="post" action="{% url 'request_driver' %}">
+          {% csrf_token %}
+          <input type="hidden" name="driver_id" value="{{ d.id }}">
+          <input type="hidden" name="booking_id" value="{{ booking.id }}">
+          <button type="submit">Request this driver</button>
+        </form>
+      </div>
+    {% endwith %}
+  {% endfor %}
+{% else %}
+  <p>No nearby drivers found within this radius.</p>
+{% endif %}

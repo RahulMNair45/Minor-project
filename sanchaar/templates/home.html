@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanchaar - Home</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #f8f9fa 0%, #e3eafc 100%);
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background: #2d3e50;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar .brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .navbar .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .navbar .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .navbar .nav-links a:hover {
+            color: #ffd700;
+        }
+        .navbar .auth {
+            margin-left: auto;
+        }
+        .navbar .auth a {
+            color: #fff;
+            background: #ffd700;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 1rem;
+            transition: background 0.2s;
+        }
+        .navbar .auth a:hover {
+            background: #ffb700;
+        }
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
+            padding: 2.5rem 2rem;
+        }
+        h1 {
+            color: #2d3e50;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .description {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .bookings {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .booking-tab {
+            flex: 1;
+            background: #e3eafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.06);
+        }
+        .booking-tab h2 {
+            color: #2d3e50;
+            margin-bottom: 1rem;
+        }
+        .booking-tab a {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: #2d3e50;
+            color: #fff;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .booking-tab a:hover {
+            background: #ffd700;
+            color: #2d3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">Sanchaar</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            
+
+        </div>
+        <div class="auth">
+            <a href="/accounts/login/">Login</a>
+            <a href="/accounts/register/">Sign Up</a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Welcome to Sanchaar 🚖</h1>
+        <div class="description">
+            Sanchaar is a tourism supportive web app designed to connect tourists and drivers for a seamless travel experience. Tourists can easily book rides, explore destinations, and drivers can manage bookings and availability. Our platform ensures safe, reliable, and convenient travel for everyone.
+        </div>
+        <div class="bookings">
+            <div class="booking-tab">
+                <h2>User Bookings</h2>
+                <p>View and manage your ride bookings, explore new destinations, and connect with verified drivers.</p>
+                <a href="/user/bookings/">Go to User Bookings</a>
+            </div>
+            <div class="booking-tab">
+                <h2>Driver Bookings</h2>
+                <p>Manage your ride requests, update your availability, and track your completed trips.</p>
+                <a href="/driver/bookings/">Go to Driver Bookings</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
